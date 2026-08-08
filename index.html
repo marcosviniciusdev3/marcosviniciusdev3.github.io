@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcos Vinícius - Developer & DevOps Student</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Marcos Vinícius</h1>
+        <p>Fullstack Developer (Java & Go) | DevOps Student | Future Certified Kubernetes Administrator (CKA)</p>
+        <div class="links">
+            <a href="https://www.linkedin.com/in/marcos-vinícius-59b0a0355" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://gitlab.com/marcosviniciusdev3" target="_blank" rel="noopener noreferrer">GitLab</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="new-ideas">
+            <h2>New Ideas & Current Studies</h2>
+
+            <div class="filter-controls">
+                <label for="theme-filter">Filter by Theme:</label>
+                <select id="theme-filter">
+                    <option value="all">All</option>
+                    <option value="software-engineering">Software Engineering</option>
+                    <option value="tdd">TDD (Test Driven Development)</option>
+                    <option value="cloud">Cloud</option>
+                </select>
+
+                <label for="sort-date">Sort by Date:</label>
+                <select id="sort-date">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                </select>
+            </div>
+
+            <ul id="ideas-list">
+                <!-- Ideas will be injected here via JavaScript -->
+            </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
