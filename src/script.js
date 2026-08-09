@@ -1,3 +1,14 @@
+/**
+ * @typedef {Object} Idea
+ * @property {number} id
+ * @property {string} title
+ * @property {string} theme
+ * @property {string} themeLabel
+ * @property {string} date
+ * @property {string} content
+ */
+
+/** @type {Idea[]} */
 const ideas = [
     {
         id: 1,
@@ -14,21 +25,33 @@ const ideas = [
         themeLabel: "Cloud",
         date: "2023-10-20",
         content: "When should we choose to build a custom Kubernetes Operator instead of just using complex Helm charts? Looking into the trade-offs regarding maintainability and automation."
-    },
+    }
 ];
 
-const ideasListElement = document.getElementById('ideas-list');
-const themeFilter = document.getElementById('theme-filter');
-const sortDate = document.getElementById('sort-date');
+/** @type {HTMLUListElement | null} */
+const ideasListElement = /** @type {HTMLUListElement | null} */ (document.getElementById('ideas-list'));
+/** @type {HTMLSelectElement | null} */
+const themeFilter = /** @type {HTMLSelectElement | null} */ (document.getElementById('theme-filter'));
+/** @type {HTMLSelectElement | null} */
+const sortDate = /** @type {HTMLSelectElement | null} */ (document.getElementById('sort-date'));
 
+/**
+ * @this {any}
+ * @returns {any}
+ */
 function getLocalServer() {
   console.log("Calling local server...")
-  return this.http.get('http://localhost:1323', {}).map((response) => {
+  return this.http.get('http://localhost:1323', {headers:{}}).map((/** @type {any} */ response) => {
     return response.json()
   })
 }
 
+/**
+ * @param {Idea[]} filteredAndSortedIdeas
+ * @returns {void}
+ */
 function renderIdeas(filteredAndSortedIdeas) {
+    if (!ideasListElement) return;
     ideasListElement.innerHTML = '';
 
     if (filteredAndSortedIdeas.length === 0) {
@@ -54,7 +77,11 @@ function renderIdeas(filteredAndSortedIdeas) {
     });
 }
 
+/**
+ * @returns {void}
+ */
 function updateIdeas() {
+    if (!themeFilter || !sortDate) return;
     const selectedTheme = themeFilter.value;
     const selectedSort = sortDate.value;
 
@@ -71,19 +98,23 @@ function updateIdeas() {
         const dateB = new Date(b.date);
 
         if (selectedSort === 'newest') {
-            return dateB - dateA;
+            return dateB.getTime() - dateA.getTime();
         } else {
-            return dateA - dateB;
+            return dateA.getTime() - dateB.getTime();
         }
     });
 
     renderIdeas(processedIdeas);
-    console.log(getLocalServer())
+    console.log(getLocalServer());
 }
 
 // Event Listeners
-themeFilter.addEventListener('change', updateIdeas);
-sortDate.addEventListener('change', updateIdeas);
+if (themeFilter) {
+    themeFilter.addEventListener('change', updateIdeas);
+}
+if (sortDate) {
+    sortDate.addEventListener('change', updateIdeas);
+}
 
 // Initial Render
 updateIdeas();

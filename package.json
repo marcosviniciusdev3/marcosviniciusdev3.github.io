@@ -2,6 +2,11 @@
   "dependencies": {
     "@typescript/native-preview": "^7.0.0-dev.20260707.2",
     "esbuild": "^0.28.2"
-    "build": "npx tsgo && npx esbuild dist/index.js --bundle --platform=node --outfile=dist/script.js"
+  },
+  "scripts": {
+    "build": "npx esbuild dist/script.js --bundle --platform=node --outfile=dist/script.js --allow-overwrite"
+  },
+  "devDependencies": {
+    "jsdoc": "^4.0.5"
   }
 }
