@@ -15,27 +15,18 @@ const ideas = [
         date: "2023-10-20",
         content: "When should we choose to build a custom Kubernetes Operator instead of just using complex Helm charts? Looking into the trade-offs regarding maintainability and automation."
     },
-    {
-        id: 3,
-        title: "Clean Architecture in Java Spring Boot applications",
-        theme: "software-engineering",
-        themeLabel: "Software Engineering",
-        date: "2023-11-02",
-        content: "Analyzing how to properly decouple business logic from framework-specific code in Spring Boot to adhere strictly to Clean Architecture principles."
-    },
-    {
-        id: 4,
-        title: "Service Mesh: Istio vs Linkerd performance implications",
-        theme: "cloud",
-        themeLabel: "Cloud",
-        date: "2023-11-05",
-        content: "Investigating the resource overhead and latency introduced by different service mesh implementations in a highly loaded cluster environment."
-    }
 ];
 
 const ideasListElement = document.getElementById('ideas-list');
 const themeFilter = document.getElementById('theme-filter');
 const sortDate = document.getElementById('sort-date');
+
+function getLocalServer() {
+  console.log("Calling local server...")
+  return this.http.get('http://localhost:1323', {}).map((response) => {
+    return response.json()
+  })
+}
 
 function renderIdeas(filteredAndSortedIdeas) {
     ideasListElement.innerHTML = '';
@@ -87,6 +78,7 @@ function updateIdeas() {
     });
 
     renderIdeas(processedIdeas);
+    console.log(getLocalServer())
 }
 
 // Event Listeners
