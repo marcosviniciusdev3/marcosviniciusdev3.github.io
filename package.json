@@ -4,7 +4,7 @@
     "esbuild": "^0.28.2"
   },
   "scripts": {
-    "build": "npx esbuild dist/script.js --bundle --platform=node --outfile=dist/script.js --allow-overwrite"
+    "build": "npx esbuild src/script.js --bundle --outfile=dist/script.js --allow-overwrite"
   },
   "devDependencies": {
     "jsdoc": "^4.0.5"

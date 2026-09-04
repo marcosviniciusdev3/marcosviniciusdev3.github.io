@@ -6,6 +6,7 @@
  * @property {string} themeLabel
  * @property {string} date
  * @property {string} content
+ * @property {string} [url]
  */
 
 /** @type {Idea[]} */
@@ -16,7 +17,8 @@ const ideas = [
         theme: "tdd",
         themeLabel: "TDD",
         date: "2023-10-26",
-        content: "Exploring the best practices for setting up test suites in Go, mocking external dependencies, and ensuring high test coverage without compromising development speed."
+        content: "Exploring the best practices for setting up test suites in Go, mocking external dependencies, and ensuring high test coverage without compromising development speed.",
+        url: "posts/dummy.html"
     },
     {
         id: 2,
@@ -24,7 +26,17 @@ const ideas = [
         theme: "cloud",
         themeLabel: "Cloud",
         date: "2023-10-20",
-        content: "When should we choose to build a custom Kubernetes Operator instead of just using complex Helm charts? Looking into the trade-offs regarding maintainability and automation."
+        content: "When should we choose to build a custom Kubernetes Operator instead of just using complex Helm charts? Looking into the trade-offs regarding maintainability and automation.",
+        url: "posts/dummy.html"
+    },
+    {
+        id: 3,
+        title: "Dummy Idea: Architecture Patterns for Microservices",
+        theme: "software-engineering",
+        themeLabel: "Software Engineering",
+        date: "2023-11-01",
+        content: "A dummy idea created for testing navigation and redirection to the dummy post page.",
+        url: "posts/dummy.html"
     }
 ];
 
@@ -36,7 +48,33 @@ const themeFilter = /** @type {HTMLSelectElement | null} */ (document.getElement
 const sortDate = /** @type {HTMLSelectElement | null} */ (document.getElementById('sort-date'));
 
 /**
-  })
+ * @param {Idea} idea
+ * @returns {HTMLLIElement}
+ */
+function renderIdea(idea) {
+    const li = document.createElement('li');
+    li.className = 'idea-item';
+    const targetUrl = idea.url || 'posts/dummy.html';
+
+    li.innerHTML = `
+        <div class="idea-meta">
+            <span class="idea-theme">${idea.themeLabel}</span>
+            <span class="idea-date">${idea.date}</span>
+        </div>
+        <div class="idea-content">
+            <h3><a href="${targetUrl}">${idea.title}</a></h3>
+            <p>${idea.content}</p>
+        </div>
+    `;
+
+    li.addEventListener('click', (e) => {
+        const target = /** @type {HTMLElement} */ (e.target);
+        if (!target.closest('a')) {
+            window.location.href = targetUrl;
+        }
+    });
+
+    return li;
 }
 
 /**
@@ -53,20 +91,8 @@ function renderIdeas(filteredAndSortedIdeas) {
     }
 
     filteredAndSortedIdeas.forEach(idea => {
-        const li = document.createElement('li');
-        li.className = 'idea-item';
-
-        li.innerHTML = `
-            <div class="idea-meta">
-                <span class="idea-theme">${idea.themeLabel}</span>
-                <span class="idea-date">${idea.date}</span>
-            </div>
-            <div class="idea-content">
-                <h3>${idea.title}</h3>
-                <p>${idea.content}</p>
-            </div>
-        `;
-        ideasListElement.appendChild(li);
+        const ideaElement = renderIdea(idea);
+        ideasListElement.appendChild(ideaElement);
     });
 }
 
@@ -78,7 +104,7 @@ function updateIdeas() {
     const selectedTheme = themeFilter.value;
     const selectedSort = sortDate.value;
 
-    let processedIdeas = ideas;
+    let processedIdeas = [...ideas];
 
     // Filter
     if (selectedTheme !== 'all') {

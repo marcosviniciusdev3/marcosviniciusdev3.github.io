@@ -73,6 +73,13 @@ header p {
     padding: 1.5rem;
     border-radius: 6px;
     margin-bottom: 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.idea-item:hover {
+    background-color: #252525;
+    border-color: #444;
 }
 
 .idea-meta {
@@ -88,6 +95,15 @@ header p {
     padding: 0.2rem 0.5rem;
     border-radius: 3px;
     color: #ccc;
+}
+
+.idea-content h3 a {
+    color: #64b5f6;
+    text-decoration: none;
+}
+
+.idea-content h3 a:hover {
+    text-decoration: underline;
 }
 
 .idea-content p {
